@@ -80,7 +80,7 @@ def crb_deg(thetas_deg, powers_db, K, noise_power=1.0):
 if __name__ == "__main__":
     rng = np.random.default_rng(0)
     pw = [20.0, 31.0]                        # target 20 dB, jammer 31 dB SNR
-    SEP = 4.5                                # deg, as in the Thales campaign
+    SEP = 2.0                                # deg, as in the Thales campaign
     print("Half-power beamwidth ~ %.1f deg (separation here: %.1f deg)"
           % (np.rad2deg(0.886 * 2 / N), SEP))
     T = 200
