@@ -1,29 +1,41 @@
 """Array signal simulator + classical DoA baselines (MUSIC, Capon) + Cramer-Rao bound.
 
-Scenario inspired by the Thales campaign: 77 GHz receive array, N=16 channels,
-modelled as a lambda/2 ULA (same steering convention as the project code):
-    a(theta) = exp(-j*pi*n*sin(theta)),  n = 0..N-1
-A target (trihedral) near 0 deg and a noise jammer at ~4.5 deg.
+Receive array of the radar used in the Thales project: 77 GHz, 16 channels arranged
+in two rows of 8 elements. Azimuth only (elevation = 0): both rows then see identical
+phases, so there are only 8 distinct positions along x. The element spacing is ASSUMED
+to be half a wavelength (the real spacing is not modelled).
+
+Steering vector (x in wavelengths): a(theta) = exp(-j*2*pi*x*sin(theta)).
 """
+import argparse
 import numpy as np
 
-N = 16
-n_idx = np.arange(N)[:, None]
+N = 16                      # number of receive channels (2 rows x 8 elements)
+DX = 0.5                    # assumed element spacing along x, in wavelengths
 GRID = np.deg2rad(np.arange(-90, 90.001, 0.01))
+
+# x positions in wavelengths: channels 0-7 (row 1) and 8-15 (row 2) share the same x
+X = ((np.arange(N) % 8) * DX)[:, None]
 
 
 def steering(theta):
     """theta in radians, scalar or array -> (N, len(theta))."""
     theta = np.atleast_1d(theta)[None, :]
-    return np.exp(-1j * np.pi * n_idx * np.sin(theta))
+    return np.exp(-2j * np.pi * X * np.sin(theta))
 
 
 def d_steering(theta):
+    """Derivative of the steering vector with respect to theta (radians)."""
     theta = np.atleast_1d(theta)
-    return steering(theta) * (-1j * np.pi * n_idx * np.cos(theta)[None, :])
+    return steering(theta) * (-2j * np.pi * X * np.cos(theta)[None, :])
 
 
 A_GRID = steering(GRID)
+
+
+def hpbw_deg():
+    """Approximate half-power beamwidth at broadside: 0.886 / (n_x * dx) radians."""
+    return np.rad2deg(0.886 / (len(np.unique(X)) * DX))
 
 
 def snapshots(thetas_deg, powers_db, K, rng, noise_power=1.0):
@@ -39,8 +51,8 @@ def snapshots(thetas_deg, powers_db, K, rng, noise_power=1.0):
     return A @ S + W
 
 
-def covariance(X):
-    return X @ X.conj().T / X.shape[1]
+def covariance(X_snap):
+    return X_snap @ X_snap.conj().T / X_snap.shape[1]
 
 
 def music_spectrum(R, n_src):
@@ -78,11 +90,16 @@ def crb_deg(thetas_deg, powers_db, K, noise_power=1.0):
 
 
 if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--sep", type=float, default=4.5,
+                   help="target-jammer separation in degrees (Thales campaign: ~4.5)")
+    a = p.parse_args()
+
     rng = np.random.default_rng(0)
     pw = [20.0, 31.0]                        # target 20 dB, jammer 31 dB SNR
-    SEP = 2.0                                # deg, as in the Thales campaign
-    print("Half-power beamwidth ~ %.1f deg (separation here: %.1f deg)"
-          % (np.rad2deg(0.886 * 2 / N), SEP))
+    SEP = a.sep
+    print("Array 2x8 | half-power beamwidth ~ %.1f deg | separation here: %.1f deg"
+          % (hpbw_deg(), SEP))
     T = 200
     for K in [10, 30, 100, 300, 1000]:
         err = {"MUSIC": [], "Capon": []}

@@ -1,0 +1,12 @@
+New test set: seed=5, n=3000, angle_range=[-45.0, 45.0], sep_range=[1, 8]
+
+group             MLP                       MUSIC                     Capon                     
+all               fail  67.7% rmse  0.345  fail  49.7% rmse  0.204  fail  74.5% rmse  0.288  
+K=10              fail  72.4% rmse  0.391  fail  75.6% rmse  0.291  fail  79.7% rmse  0.317  
+K=30              fail  66.7% rmse  0.364  fail  56.1% rmse  0.251  fail  71.9% rmse  0.284  
+K=100             fail  67.8% rmse  0.304  fail  39.6% rmse  0.190  fail  72.1% rmse  0.281  
+K=300             fail  63.8% rmse  0.323  fail  27.8% rmse  0.140  fail  73.8% rmse  0.274  
+sep 1.0-2.5       fail  73.5% rmse  0.478  fail  91.9% rmse  0.209  fail 100.0% rmse    nan  
+sep 2.5-5.0       fail  67.1% rmse  0.330  fail  55.5% rmse  0.214  fail  89.2% rmse  0.358  
+sep 5.0-8.0       fail  65.2% rmse  0.288  fail  22.8% rmse  0.198  fail  48.9% rmse  0.273  
+weak src < 8 dB   fail  81.5% rmse  0.431  fail  74.1% rmse  0.265  fail  97.8% rmse  0.432  

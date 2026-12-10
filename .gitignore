@@ -1,3 +1,8 @@
 .venv/
 .DS_Store
 __pycache__/
+check_project.py
+data/
+*.pt
+.venv/
+.DS_Store

@@ -1,0 +1,53 @@
+epoch  1  val loss 1.2223 deg
+epoch  2  val loss 1.2081 deg
+epoch  3  val loss 1.0962 deg
+epoch  4  val loss 1.1951 deg
+epoch  5  val loss 1.0299 deg
+epoch  6  val loss 1.0268 deg
+epoch  7  val loss 0.9772 deg
+epoch  8  val loss 0.8985 deg
+epoch  9  val loss 0.8143 deg
+epoch 10  val loss 0.7623 deg
+epoch 11  val loss 0.7893 deg
+epoch 12  val loss 0.7924 deg
+epoch 13  val loss 0.7353 deg
+epoch 14  val loss 0.7389 deg
+epoch 15  val loss 0.6559 deg
+epoch 16  val loss 0.6951 deg
+epoch 17  val loss 0.6467 deg
+epoch 18  val loss 0.7428 deg
+epoch 19  val loss 0.6226 deg
+epoch 20  val loss 0.6360 deg
+epoch 21  val loss 0.5951 deg
+epoch 22  val loss 0.5832 deg
+epoch 23  val loss 0.6078 deg
+epoch 24  val loss 0.5270 deg
+epoch 25  val loss 0.6366 deg
+epoch 26  val loss 0.5173 deg
+epoch 27  val loss 0.5298 deg
+epoch 28  val loss 0.5188 deg
+epoch 29  val loss 0.4887 deg
+epoch 30  val loss 0.4201 deg
+epoch 31  val loss 0.4081 deg
+epoch 32  val loss 0.4156 deg
+epoch 33  val loss 0.3890 deg
+epoch 34  val loss 0.4032 deg
+epoch 35  val loss 0.3894 deg
+epoch 36  val loss 0.3504 deg
+epoch 37  val loss 0.3500 deg
+epoch 38  val loss 0.3483 deg
+epoch 39  val loss 0.3369 deg
+epoch 40  val loss 0.3372 deg
+
+Geometry 2x8 | test set (3000 scenarios). Failure = error > 1 deg on either source.
+
+group             MLP                       MUSIC                     Capon                     
+all               fail  30.5% rmse  0.356  fail  45.4% rmse  0.203  fail  69.6% rmse  0.282  
+K=10              fail  38.4% rmse  0.405  fail  70.6% rmse  0.312  fail  74.0% rmse  0.333  
+K=30              fail  31.7% rmse  0.355  fail  53.1% rmse  0.234  fail  69.8% rmse  0.282  
+K=100             fail  27.2% rmse  0.333  fail  33.9% rmse  0.185  fail  68.7% rmse  0.264  
+K=300             fail  24.5% rmse  0.331  fail  23.0% rmse  0.127  fail  65.8% rmse  0.252  
+sep 1.0-2.5       fail  37.6% rmse  0.497  fail  90.0% rmse  0.195  fail 100.0% rmse    nan  
+sep 2.5-5.0       fail  29.9% rmse  0.338  fail  52.4% rmse  0.203  fail  84.4% rmse  0.351  
+sep 5.0-8.0       fail  27.6% rmse  0.293  fail  18.0% rmse  0.203  fail  42.5% rmse  0.264  
+weak src < 8 dB   fail  62.3% rmse  0.440  fail  71.3% rmse  0.303  fail  96.8% rmse  0.442  
